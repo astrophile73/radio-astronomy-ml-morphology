@@ -34,6 +34,11 @@ def pc(x):
 
 
 def main() -> None:
+    if not NOTE.exists():
+        print("The manuscript is not in this repository while it is in preparation.")
+        print("Restore paper/rnaas_note.tex locally to run this check.")
+        print("Every number it would check is recorded in research/RESULTS.md.")
+        sys.exit(0)
     note = NOTE.read_text(encoding="utf-8")
     g2, g3a, g3b = load("gate2_instability.json"), load("gate3_leg1a_leg2.json"), load("gate3_leg1b_scaling.json")
     g3c, g4, g4b = load("gate3_leg3_components.json"), load("gate4_h3_restriction.json"), load("gate4b_h3_pixel_size.json")

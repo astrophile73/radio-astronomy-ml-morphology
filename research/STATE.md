@@ -193,7 +193,7 @@ history into a Zenodo record or GitHub Release with a download helper; pinned
 and T2 pass", add MiraBest attribution); notebook prose stripped of "peer review", "retired
 first attempt" and "v2"; `MiraBest_F.py` provenance and licence settled.
 
-**Phase 4 — RNAAS draft** in `paper/`, ≤1000 words and ≤1 figure, limits to be verified on
+**Phase 4 — RNAAS draft** (kept out of the public repository while in preparation), ≤1000 words and ≤1 figure, limits to be verified on
 the AAS site at the time of writing, plus the Zenodo code/weights release.
 
 ## PENDING (Raj to run)

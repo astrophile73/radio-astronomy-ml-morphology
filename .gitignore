@@ -40,3 +40,6 @@ literatures/
 
 # Stray directory created by a tool expanding ~ literally
 /~/
+
+# Manuscript in preparation - kept local until publication
+paper/

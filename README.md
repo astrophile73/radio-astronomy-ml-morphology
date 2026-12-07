@@ -5,10 +5,9 @@ FIRST catalogue components.
 
 **This repository is the supporting material for** the archived Zenodo deposit [doi:10.5281/zenodo.24497097](https://doi.org/10.5281/zenodo.24497097).
 
-Arriving from the note and want to check a number?
-**[`paper/NOTE_TO_DATA.md`](paper/NOTE_TO_DATA.md)** maps every claim in it to the file that
-produced it. `scripts/verify_note_numbers.py` checks the headline figures automatically and
-fails if any has drifted.
+Every reported number lives in [`research/RESULTS.md`](research/RESULTS.md) with its
+uncertainty, sample size, data split and the script that produced it. The manuscript is in
+preparation and is not included here.
 
 ## What this is
 
@@ -32,8 +31,6 @@ matches MiraBest's own image format).
 | **Read the code** | [`r1/`](r1/) — `config`, `data`, `preprocess`, `models`, `diagnostics`, `extract` |
 | **Check the code is right** | [`tests/`](tests/) — 40 tests, including a regression proving the preprocessing reproduces the stored arrays |
 | **See the figure** | [`research/figures/`](research/figures/) — regenerates from the JSON outputs, so it cannot drift from the numbers |
-| **Check a number from the note** | [`paper/NOTE_TO_DATA.md`](paper/NOTE_TO_DATA.md) — every claim mapped to its source file |
-| **Read the paper** | [`paper/`](paper/) — the note, its LaTeX source, and the Zenodo checklist |
 | **Know why the MiraBest loader is missing** | [`third_party/README.md`](third_party/README.md) |
 
 ### Start here
@@ -56,11 +53,6 @@ research/           the record:
   STATE.md            where the project stands
   figures/            the paper figure
   *.json              machine-readable output, one per script
-paper/              manuscript and submission material:
-  rnaas_note.tex      AASTeX v7 source for the Research Note
-  NOTE_TO_DATA.md     every number in the note mapped to its source file
-  ZENODO_DEPOSIT.md   deposit checklist and paste-ready metadata
-  rnaas_draft.md      working draft, with the reference-verification record
 notebooks/legacy/   superseded notebooks, kept for provenance; not runnable
 third_party/        why the MiraBest loader is not redistributed here
 ```
@@ -171,6 +163,6 @@ anything quoted in the notebooks predates the corrections above.
 ## Licence and attribution
 
 The code in this repository is MIT licensed (see `LICENSE`). Text, figures and result files in
-`research/` and `paper/` are CC-BY-4.0. No third-party code is redistributed here. The MiraBest_F dataset is the work of its original
+`research/` are CC-BY-4.0. No third-party code is redistributed here. The MiraBest_F dataset is the work of its original
 authors and must be cited accordingly; FIRST catalogue and image data are from the VLA FIRST
 survey, distributed by STScI, and cutouts are served by NASA SkyView.
