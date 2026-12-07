@@ -2,7 +2,7 @@
   "title": "A Label-Free Reliability Test for FR-I/FR-II Classification in Blind Radio Surveys",
   "upload_type": "software",
   "license": "MIT",
-  "doi": "10.5281/zenodo.24497097",
+  "doi": "10.5281/zenodo.24914441",
   "version": "1.0.2",
   "language": "eng",
   "creators": [
@@ -11,7 +11,7 @@
       "orcid": "0009-0008-8798-2540"
     }
   ],
-  "description": "<p>Code, pre-registered analysis record and results for a study of how a MiraBest-trained FR-I/FR-II classifier behaves when applied to a blind sample of FIRST catalogue components.</p><p>A five-seed ResNet-18 ensemble was applied to 1996 extended FIRST components. Only 15.3 per cent of the sample falls inside MiraBest's angular-size range. Predicted class changes under a rotation or mirror for 21.7 per cent (19.9-23.5) of candidates, against 11.4 per cent (9.4-13.6) for MiraBest sources held out under five-fold cross-validation. Restricting candidates to MiraBest's angular-size range, or to isolated components, does not recover stability, so selection cannot repair the transfer. Ensemble seed disagreement fails as a diagnostic once referenced against a properly powered baseline.</p><p>research/DECISIONS.md records the pass/fail criterion fixed before each test ran, including criteria that failed and thresholds that were deliberately not moved. research/RESULTS.md gives every reported number with its uncertainty, sample size, data split and the script that produced it, including three results from an earlier version of this work that were withdrawn rather than deleted.</p><p>Not included, and documented in the README: the FIRST cutouts and catalogue (obtainable through r1.extract and from STScI), and the MiraBest_F dataset and its loader (obtainable from the Jodrell Bank MiraBest release; no licence could be established for the loader, so it is not redistributed here).</p><p>This archive corresponds to tag <code>v1.0.2</code> of https://github.com/astrophile73/radio-astronomy-ml-morphology</p><p>The manuscript is in preparation and is not included in this version.</p><p>Licence: code MIT; text, figures and result files CC-BY-4.0.</p>",
+  "description": "<p>Code, pre-registered analysis record and results for a study of how a MiraBest-trained FR-I/FR-II classifier behaves when applied to a blind sample of FIRST catalogue components.</p><p>A five-seed ResNet-18 ensemble was applied to 1996 extended FIRST components. Only 15.3% of the sample falls inside MiraBest's angular-size range. Predicted class changes under a rotation or mirror for 21.7% (19.9–23.5%) of candidates, against 11.4% (9.4–13.6%) for MiraBest sources held out under five-fold cross-validation. Restricting candidates to MiraBest's size range, or to isolated components, does not recover stability. Ensemble seed disagreement fails as a diagnostic once referenced against a properly powered baseline.</p><p>research/DECISIONS.md records the pass/fail criterion fixed before each test ran, including criteria that failed and thresholds that were deliberately not moved. research/RESULTS.md gives every reported number with its uncertainty, sample size, data split and the script that produced it.</p><p>This archive corresponds to the GitHub repo (tag v1.0.2) of https://github.com/astrophile73/radio-astronomy-ml-morphology</p><p>The manuscript is in preparation and is not included in this version. Version 1.0.1 of this record contains earlier manuscript drafts.</p><p>Not included: FIRST cutouts and catalogue (obtainable via r1.extract, STScI), the MiraBest_F dataset and its loader (obtainable from the Manchester MiraBest release, licence not restated here), both documented in the README.</p><p>Licence: code MIT; text, figures and result files CC-BY-4.0.</p>",
   "keywords": [
     "radio astronomy",
     "radio galaxies",
@@ -31,7 +31,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/astrophile73/radio-astronomy-ml-morphology",
+      "identifier": "https://github.com/astrophile73/radio-astronomy-ml-morphology/tree/v1.0.2",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

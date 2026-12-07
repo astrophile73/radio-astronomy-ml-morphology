@@ -3,7 +3,7 @@
 Diagnosing domain shift when a MiraBest-trained CNN ensemble is applied to a blind sample of
 FIRST catalogue components.
 
-**This repository is the supporting material for** the archived Zenodo deposit [doi:10.5281/zenodo.24497097](https://doi.org/10.5281/zenodo.24497097).
+**This repository is the supporting material for** the archived Zenodo deposit [doi:10.5281/zenodo.24497096](https://doi.org/10.5281/zenodo.24497096).
 
 Every reported number lives in [`research/RESULTS.md`](research/RESULTS.md) with its
 uncertainty, sample size, data split and the script that produced it. The manuscript is in
