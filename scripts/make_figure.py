@@ -42,49 +42,35 @@ def load(name: str) -> dict | None:
 
 
 def main() -> None:
-    g2 = load("gate2_instability.json")
-    g3a = load("gate3_leg1a_leg2.json")
-    g4 = load("gate4_h3_restriction.json")
-    g4b = load("gate4b_h3_pixel_size.json")
-    kf = load("kfold_reference.json")
-    if g2 is None or g3a is None:
-        raise RuntimeError("run Gate 2 and Gate 3 first")
-
-    s = g2["summaries"]
+    # Since 2026-12-12 every plotted value comes from ONE model set: the 25 cross-validated
+    # models (KF-2), which score the held-out reference, the candidates, the other MiraBest
+    # cohorts and the restricted subsets alike. The earlier version mixed the published
+    # ensemble (cohorts) with the k-fold reference (band); see DECISIONS.md 2026-12-12.
+    lad = load("kfold_ladder.json")
+    fol = load("kfold_candidates_followup.json")
+    if lad is None or fol is None:
+        raise RuntimeError("run kfold_candidates.py, kfold_candidates_followup.py and "
+                           "kfold_ladder.py first")
 
     def rate(d):
         return 100 * d["rate"], 100 * d["ci_lo"], 100 * d["ci_hi"], d["n"]
 
-    # The primary reference is the k-fold one (n=833) when it exists; the n=104
-    # matched-weights reference is plotted beside it so the model-set caveat is visible
-    # rather than hidden. See DECISIONS.md 2026-11-23.
-    ref_104 = rate(g3a["G3_1a"]["reference_pipeline_rendered"])
-    ref_kf = rate(kf["reference"]["flip"]) if kf else None
-    primary = ref_kf if ref_kf else ref_104
-    ref_label = ("MiraBest held-out\n(5-fold reference)" if ref_kf
-                 else "MiraBest held-out\n(reference)")
-
-    # The ladder, ordered by distance from the training manifold.
+    L = lad["ladder"]
+    primary = rate(L["held-out reference"])
     ladder = [
-        ("MiraBest train\n(memorised)", rate(s["mirabest_confident_train"]["flip"]), "0.6"),
-        (ref_label, primary, "tab:green"),
-        ("blind FIRST\ncandidates", rate(s["candidates"]["flip"]), "tab:red"),
-        ("MiraBest\nuncertain", rate(s["mirabest_uncertain"]["flip"]), "tab:orange"),
-        ("MiraBest\nhybrid", rate(s["mirabest_hybrid"]["flip"]), "tab:purple"),
+        ("MiraBest train\n(in-fold)", rate(L["training (in-fold)"]), "0.6"),
+        ("MiraBest\nheld-out", primary, "tab:green"),
+        ("blind FIRST\ncandidates", rate(L["blind candidates"]), "tab:red"),
+        ("MiraBest\nuncertain", rate(L["uncertain"]), "tab:orange"),
+        ("MiraBest\nhybrid", rate(L["hybrid"]), "tab:purple"),
     ]
-
-    # H3's restricted subsets, plotted against the candidate position.
-    restricted = []
-    if g4:
-        for key, label in [
-            ("size_restricted", "size-restricted\n(catalogue Maj)"),
-            ("single_component_2.25arcmin", "single-component\n(2.25')"),
-        ]:
-            if key in g4["subsets"]:
-                restricted.append((label, rate(g4["subsets"][key]["flip"])))
-    if g4b and "pixel_size_restricted" in g4b["subsets"]:
-        restricted.append(("size-restricted\n(pixel extent)",
-                           rate(g4b["subsets"]["pixel_size_restricted"]["flip"])))
+    S = fol["subsets"]
+    restricted = [
+        ("size-restricted\n(catalogue Maj)", rate(S["Maj size"]["flip_kfold"])),
+        ("single-component\n(2.25')", rate(S["single component 2.25'"]["flip_kfold"])),
+        ("size-restricted\n(pixel extent)", rate(S["pixel size"]["flip_kfold"])),
+    ]
+    ref_kf = None
 
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
 
@@ -92,16 +78,6 @@ def main() -> None:
     _, rlo, rhi, rn = primary
     ax.axhspan(rlo, rhi, color="tab:green", alpha=0.12, zorder=0)
     ax.axhline(primary[0], color="tab:green", lw=1, ls="--", zorder=1)
-
-    # The n=104 matched-weights reference, offset beside the primary one.
-    if ref_kf:
-        v4, lo4, hi4, n4 = ref_104
-        ax.errorbar(1 + 0.30, v4, yerr=[[v4 - lo4], [hi4 - v4]], fmt="D", ms=5, capsize=3,
-                    lw=1.1, color="tab:green", alpha=0.45, markerfacecolor="white",
-                    markeredgecolor="tab:green", zorder=3)
-        ax.annotate(f"n={n4}, same weights\nas the candidates", (1 + 0.30, lo4),
-                    textcoords="offset points", xytext=(6, -2), fontsize=6.3,
-                    color="tab:green", alpha=0.95, ha="left", va="top")
 
     x = np.arange(len(ladder))
     # The candidate column carries the restricted squares to its right, so its label goes left.
@@ -150,12 +126,12 @@ def main() -> None:
                        label="cohort (whole sample)"),
             plt.Line2D([], [], marker="s", ls="none", mfc="white", mec="tab:red", ms=6,
                        label="candidates restricted to MiraBest's size\n"
-                             "range or to single components (H3: no recovery)"),
+                             "range or to single components"),
         ]
         ax.legend(handles=handles, loc="upper left", fontsize=7.4, frameon=False,
                   handletextpad=0.8, borderaxespad=0.2, labelspacing=0.9)
 
-    ax.set_title("Dihedral prediction instability rises with distance from the training set",
+    ax.set_title("Dihedral prediction instability by cohort (cross-validated models)",
                  fontsize=10.5, pad=10)
     fig.tight_layout()
 
@@ -170,13 +146,6 @@ def main() -> None:
         print(f"  {label.replace(chr(10), ' '):34s} {v:5.1f}% [{lo:4.1f}, {hi:5.1f}]  n={n}")
     for label, (v, lo, hi, n) in restricted:
         print(f"  {label.replace(chr(10), ' '):34s} {v:5.1f}% [{lo:4.1f}, {hi:5.1f}]  n={n}")
-    if kf:
-        k = kf["reference"]["flip"]
-        c = s["candidates"]["flip"]
-        print(f"\n  band = k-fold reference, n={k['n']} (primary). The n=104 matched-weights "
-              "reference is the open diamond beside it.")
-        print(f"  candidate gap vs the k-fold reference: "
-              f"{100*(c['rate']-k['rate']):+.1f} pp, factor {c['rate']/k['rate']:.2f}")
 
 
 if __name__ == "__main__":

@@ -26,11 +26,12 @@ factor of **1.9**, not the 2.8 the n=104 reference implied, and KF-1a clears its
 pre-registered threshold by 0.3 pp. Every text quoting "2.5x" or "~3x" from the earlier
 references is wrong and must be corrected.
 
-The single best argument for this project's pre-registration discipline is KF-1b: on 104
-sources, P1-4 missed its 15% ceiling by 0.4 pp and looked like bad luck; properly powered it
-misses by 23 pp with the candidate gap collapsing from +26.4 pp to +3.7 pp. Relaxing that
-ceiling when it was convenient would have left the project carrying a diagnostic that does
-not work. Worth a sentence in the paper.
+**Withdrawn 2026-12-12.** An earlier note here called KF-1b the best argument for the
+pre-registration discipline. That was wrong. The k-fold seeds disagree far more than the
+published seeds *on the same 104 sources* (35.6% vs 15.4%, disjoint), so KF-1b's +3.7 pp gap
+is a model-set artefact, not evidence that the score fails. P1-4 still fails, but on its
+pre-registered 15% reference ceiling (15.4% and 38.2% under the two model sets), not on
+separation. See DECISIONS.md 2026-12-12 and KF-2.
 
 ---
 
@@ -301,3 +302,14 @@ start without them):
 
 **4. Phase 4 — the RNAAS draft**, ≤1000 words and the one figure, which already exists at
 `research/figures/fig1_flip_rate_ladder.pdf` and regenerates from the JSON outputs.
+
+## 2026-12-12 — KF-2 and reframe
+
+KF-2 (pre-specified, commit 0d4639d): candidates scored by the same 25 k-fold models as the
+reference. Flip 26.0% [24.8, 27.3] vs 11.5% [9.5, 13.8], +14.5 pp, **PASS**. The headline no
+longer rests on a 0.3 pp margin. The note is reframed around comparing diagnostics:
+view-averaged confidence (AUROC 0.87) beats the binary flip (0.69). Full record in
+DECISIONS.md 2026-12-12. Manuscript: paper/sample701.tex (local only), 1,489/1,500 strict.
+
+To do before submission: compile on Overleaf; archive the KF-2 weights and tensors in a
+Zenodo v1.0.3 (the note cites the concept DOI 10.5281/zenodo.24497096); push.

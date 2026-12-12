@@ -19,7 +19,11 @@ question that could have stopped the project if answered badly. The table below 
 | 4a | `gate4_h3_restriction.py` | Does restricting to MiraBest-like sizes restore stability? | `gate4_h3_restriction.json` | cached tensors |
 | 4b | `gate4b_h3_pixel_size.py` | Same question, using pixel-measured size instead of the catalogue's. | `gate4b_h3_pixel_size.json` | cached tensors |
 | 5 | `kfold_reference.py` | What is a properly powered baseline? Trains 25 models. | `kfold_reference.json`, `research/_kfold/` | **GPU strongly preferred** |
-| 6 | `make_figure.py` | Builds the paper figure from the JSONs above. | `research/figures/` | — |
+| 5a | `review_crosschecks.py` | Exploratory referee checks: model-set comparability, misclassification and OOD AUROC per diagnostic. | `review_crosschecks.json` | — |
+| 5b | `kfold_candidates.py` | KF-2: retrains the 25 fold models and scores the candidates with them (pre-specified test). | `kfold_candidates.json`, `research/_kfold/kfold2_*.npy`, weights | **GPU required** |
+| 5c | `kfold_candidates_followup.py` | Exploratory: per-fold gaps, misclassification AUROC, H3 subsets under the KF-2 models. | `kfold_candidates_followup.json` | — |
+| 5d | `kfold_ladder.py` | Exploratory: cohort ladder and confidence bins under the KF-2 models. | `kfold_ladder.json` | GPU preferred |
+| 6 | `make_figure.py` | Builds the paper figure from the KF-2 JSONs. | `research/figures/` | — |
 
 Utility, not part of the sequence:
 

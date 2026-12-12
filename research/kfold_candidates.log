@@ -1,0 +1,49 @@
+=== KF-2 on cuda:0 ===
+833 reference sources, 1996 candidates
+  fold 0 seed 0: 41s
+  fold 0 seed 1: 37s
+  fold 0 seed 2: 40s
+  fold 0 seed 3: 38s
+  fold 0 seed 4: 36s
+  fold 1 seed 0: 38s
+  fold 1 seed 1: 36s
+  fold 1 seed 2: 36s
+  fold 1 seed 3: 36s
+  fold 1 seed 4: 37s
+  fold 2 seed 0: 37s
+  fold 2 seed 1: 40s
+  fold 2 seed 2: 37s
+  fold 2 seed 3: 37s
+  fold 2 seed 4: 37s
+  fold 3 seed 0: 37s
+  fold 3 seed 1: 37s
+  fold 3 seed 2: 39s
+  fold 3 seed 3: 39s
+  fold 3 seed 4: 37s
+  fold 4 seed 0: 39s
+  fold 4 seed 1: 37s
+  fold 4 seed 2: 35s
+  fold 4 seed 3: 35s
+  fold 4 seed 4: 39s
+total 1177s
+
+KF-2c reproducibility
+  re-run reference flip 11.52% (cached KF-1 11.4% [9.4, 13.6])  max|dP| 9.72e-01  flags changed 47/833  accuracy 91.1%  -> PASS
+
+KF-2 pre-specified criteria (gap >= 10 pp and disjoint 95% CIs)
+  KF-2a dihedral flip      candidates  26.0% [24.8, 27.3]  reference  11.5% [ 9.5, 13.8]  gap +14.5 pp  disjoint True  -> PASS
+                           per-fold candidate rates: 21.2, 23.5, 28.2, 28.1, 29.2
+  KF-2b seed disagreement  candidates  64.6% [63.2, 66.1]  reference  31.9% [28.9, 35.2]  gap +32.7 pp  disjoint True  -> PASS
+                           per-fold candidate rates: 57.2, 53.8, 68.3, 65.6, 78.3
+  (P1-4's 15% ceiling fails regardless: reference 31.9%)
+
+EXPLORATORY (not pre-specified as pass/fail)
+  |P_tta-0.5| < 0.4        candidates  80.3% [79.0, 81.6]  reference  41.1% [37.7, 44.4]  gap +39.2 pp  disjoint True  -> PASS
+                           per-fold candidate rates: 73.6, 73.2, 84.2, 81.5, 88.7
+  OOD AUROC flip (binary)                      0.573  (folds 0.552, 0.564, 0.578, 0.601, 0.568)
+  OOD AUROC view spread (std over 8 views)     0.658  (folds 0.669, 0.677, 0.663, 0.668, 0.616)
+  OOD AUROC confidence, identity view (MSP)    0.744  (folds 0.715, 0.704, 0.756, 0.773, 0.771)
+  OOD AUROC confidence, TTA mean               0.753  (folds 0.720, 0.716, 0.768, 0.777, 0.786)
+  OOD AUROC seed spread (std over 5 seeds)     0.728  (folds 0.699, 0.700, 0.729, 0.767, 0.746)
+
+Wrote E:\Radio and Gamma-ray observational astronomy Data analysis projects\R1\research\kfold_candidates.json

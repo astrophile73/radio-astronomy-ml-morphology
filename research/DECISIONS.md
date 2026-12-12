@@ -1043,3 +1043,61 @@ threshold or cohort is chosen after seeing KF-2 output.
 **Exploratory, labelled as such:** like-for-like fraction with |P_tta − 0.5| < 0.4, and the
 candidate-vs-reference AUROC for flip, view spread, MSP and TTA confidence under the same
 models.
+
+## 2026-12-12 — KF-2 results (criteria pre-specified in commit 0d4639d)
+
+Script `scripts/kfold_candidates.py`; output `research/kfold_candidates.json` and `.log`.
+25 models retrained in 1177 s on GPU. Weights saved in `research/_kfold/weights/`
+(gitignored; to be archived on Zenodo).
+
+| Test | Candidates | Reference | Gap | Verdict |
+|---|---|---|---|---|
+| KF-2c reproducibility | — | re-run flip 11.5%, inside KF-1's [9.4, 13.6] | — | **PASS** |
+| **KF-2a flip, like-for-like** | **26.0% [24.8, 27.3]** | **11.5% [9.5, 13.8]** | **+14.5 pp**, disjoint | **PASS** |
+| KF-2b seed disagreement | 64.6% [63.2, 66.1] | 31.9% [28.9, 35.2] | +32.7 pp, disjoint | PASS on separation; P1-4 ceiling still fails |
+
+KF-2c passes on its pre-specified criterion, but per-source agreement with KF-1 is loose:
+max |ΔP| = 0.97 and 47/833 flip flags differ. GPU training is not bit-reproducible here.
+Rates reproduce (flip 11.4% → 11.5%), but the seed-disagreement baseline moved from 38.2% to
+31.9%, so seed disagreement is sensitive to the training run itself. From now on, all
+reference numbers come from the KF-2 re-run, so that both sides of every comparison share
+one set of weights.
+
+Interpretation:
+- KF-2a: once the model-set term is removed, the headline is **stronger** (+14.5 pp vs KF-1a's
+  +10.3 pp). The 0.3 pp margin concern is resolved. Candidates are now 26.0% under the
+  k-fold models vs 21.7% under the published ensemble. Models trained on 666 sources are less
+  stable on candidates than the published models trained on 729.
+- KF-2b: the "seed disagreement fails" claim in the old note was a model-set artefact.
+  Like-for-like, it separates the samples strongly. It remains unusable as a binary flag: it
+  fires on a third of held-out sources, which fails P1-4's ceiling under either model set,
+  and its baseline is run-dependent.
+
+**Exploratory follow-ups** (`scripts/kfold_candidates_followup.py`, `scripts/kfold_ladder.py`):
+- Per-fold gaps (each ensemble on candidates vs its own held-out sources): +10.5, +12.7,
+  +15.6, +20.2, +13.5 pp. Every fold separately clears 10 pp. The candidate bootstrap
+  ignores variation between ensembles; this shows that variation does not threaten the gap.
+- Misclassification AUROC on the re-run reference: TTA confidence 0.874 [0.835, 0.911], MSP
+  0.856, seed std 0.787, view std 0.762, binary flip 0.689 [0.627, 0.749]. Stable sources
+  94.6% accurate (n=737), unstable 64.6% (n=96). Matches check B on the KF-1 tensor.
+- OOD AUROC, like-for-like, per-fold mean: TTA confidence 0.753, MSP 0.744, seed std 0.728,
+  view std 0.658, flip 0.573.
+- Flip rate within confidence bins, like-for-like: candidates ≤ reference in every bin
+  ([0,0.1): 91.7% vs 96.5%; [0.1,0.2): 33.1% vs 45.2%). The excess instability is
+  entirely the candidates' lower confidence (median |P−0.5| 0.229 vs 0.433).
+- Ladder, one model set: in-fold training 4.3%, held-out 11.5%, candidates 26.0%, uncertain
+  22.7%, hybrid 40.0%.
+- H3 under the KF-2 models: Maj-size 27.1%, pixel-size 27.1%, isolated 21.1%, both cuts
+  27.1% (n=48). No subset returns to the reference, so H3 is unchanged. The pre-existing
+  0.05 < P < 0.95 band flags 54.9% of the reference, too broad to be informative. It is
+  not used in the note.
+- Declination (exploratory): candidate flip rate is flat across Dec bands (18.5–25.7%,
+  Mann–Whitney p = 0.98). FIRST beam shape does not drive the instability.
+
+**Figure** now rests entirely on the KF-2 models (`scripts/make_figure.py` reads
+`kfold_ladder.json` and `kfold_candidates_followup.json`).
+
+**Manuscript reframed** at Raj's direction (2026-12-12). Question: which label-free
+diagnostic flags a failed transfer? Answer: view-averaged confidence is best; the binary
+rotation test carries signal but mostly restates confidence; seed disagreement separates
+the samples but is not usable as a binary flag; the selection cuts tested do not help.

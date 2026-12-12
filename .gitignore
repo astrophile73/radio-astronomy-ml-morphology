@@ -20,6 +20,7 @@ data_external/
 # which costs 25 trainings to regenerate and is only ~270 KB.
 research/_view_probs/
 research/_view_probs_cpu/
+research/_kfold/weights/
 research/_structure_stats.npz
 research/_first_neighbours.parquet
 research/_first_catalogue_positions.parquet

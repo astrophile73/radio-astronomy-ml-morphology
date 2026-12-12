@@ -126,12 +126,13 @@ instead of 729, or to noise in an 8-flip estimate, cannot be separated from thes
 factor of **1.9**, not the 2.8 the n=104 reference implied. Any text quoting "2.5×" or "~3×"
 from the earlier references is wrong and must be corrected.
 
-**KF-1b fails decisively, which vindicates not having moved the 15% ceiling.** The true
-seed-disagreement baseline is 38.2%, not 15.4%: on 104 sources P1-4 failed its ceiling by
-0.4 pp and looked like a near miss; properly powered it fails by 23 pp and the candidate gap
-collapses from +26.4 pp to +3.7 pp with overlapping CIs. **Seed disagreement is not an OOD
-score at any power level.** Had the ceiling been relaxed to accommodate 15.4%, the project
-would be carrying a diagnostic that does not work.
+**KF-1b: verdict FAIL stands; the original interpretation is withdrawn (2026-12-12).** The
+reference is 38.2%, so P1-4's 15% ceiling fails. But the +3.7 pp gap compares two model
+sets whose seed disagreement differs by ~20 pp on the same 104 sources (published 15.4%
+[8.7, 22.1] vs k-fold 35.6% [26.9, 44.2]). The gap therefore says nothing about whether the
+score separates candidates from the reference. The earlier claims that this "vindicates not
+moving the ceiling" and that seed disagreement "is not an OOD score at any power level" are
+withdrawn. See DECISIONS.md 2026-12-12 and KF-2 for the like-for-like test.
 
 Caveat that travels with every use of this reference: candidates are scored by the published
 ensemble and the reference by matched-recipe fold ensembles, so this compares two model sets
