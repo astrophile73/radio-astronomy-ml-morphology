@@ -963,3 +963,83 @@ must travel with it: candidates are scored by the published ensemble and the ref
 matched-recipe fold ensembles, so this compares two model sets trained the same way, not
 identical weights. The 7.7% figure is retained in RESULTS.md as the matched-weights reference
 with its wide interval, because the two together bound the comparison better than either alone.
+
+## 2026-12-12 — Pre-submission referee cross-checks (EXPLORATORY, post hoc)
+
+These checks were run after every pre-registered test had been decided. None was
+pre-specified, so none can change a pass/fail verdict. They are recorded because they change
+how two verdicts should be *interpreted*. Script: `scripts/review_crosschecks.py`; output:
+`research/review_crosschecks.json`.
+
+**A. Model-set comparability, on the same 104 test sources.** Flip rate: published ensemble
+8.7% [3.8, 14.4], k-fold models 6.7% [1.9, 11.5], which is comparable. Seed disagreement:
+published 15.4% [8.7, 22.1], k-fold **35.6% [26.9, 44.2]**. The intervals do not overlap.
+Per-seed accuracy: published 87–90%; k-fold 78–89%. The k-fold seeds are intrinsically more
+diverse than the published seeds.
+
+**Correction to the KF-1b interpretation above and in STATE.md / RESULTS.md.** KF-1b's
+"decisive fail" compares candidates scored by the published ensemble (41.8%) with a reference
+from a *different, more diverse* model set (38.2%). On the same sources the two model sets
+differ by ~20 pp, so the 3.7 pp gap does not show the diagnostic fails. It shows that the
+model-set confound is too large for this comparison. Against matched weights the gap is
+41.8% vs 15.4%. KF-1b is therefore **inconclusive**, not a failure, and it is not evidence
+for (or against) the decision not to move the 15% ceiling. The earlier entry calling it "the
+single best argument for pre-registration" was wrong and is withdrawn.
+
+**B. Reliability on labelled sources (k-fold, n = 833).** Stable sources: 94.6% [93.0, 96.2]
+accurate (n = 738). Unstable sources: 65.3% [55.8, 74.7] accurate (n = 95). 45% of errors fall in
+the 11.4% that flip. Misclassification AUROC: binary flip 0.685; std over 8 views 0.783; seed
+std 0.790; identity-view confidence (MSP) 0.849; TTA-mean confidence 0.867. The binary flip
+carries real information but is the weakest of the label-free scores tested.
+
+**C. Detecting the shift (candidates vs held-out).** OOD AUROC vs k-fold reference: flip
+0.551, view std 0.627, MSP 0.638, TTA confidence 0.642, seed std 0.524. Within bins of
+TTA confidence the candidate and reference flip rates are close (e.g. [0,0.1): 77.4% vs 77.9%),
+diverging only in [0.2, 0.4). Most of the flip-rate gap is the candidates' lower confidence
+(62.5% have |P-0.5| < 0.4, against 44.7% of the reference), re-expressed.
+
+**H3 under the confidence score.** Fraction with |P_tta - 0.5| < 0.4: reference 44.5%
+[41.2, 47.9]; all candidates 65.8%; size-restricted 66.7% [61.4, 71.9]; isolated 60.1%
+[56.3, 64.0]; both cuts 54.2% [39.6, 68.8] (n = 48). So H3 (selection does not restore
+reliability) holds under either score.
+
+Status: exploratory. Any change to the note's claims is Raj's decision.
+
+## 2026-12-12 — KF-2 pre-specification: candidates scored by the k-fold models
+
+Written and committed before any KF-2 number exists. Approved by Raj (2026-12-12).
+
+**Why.** KF-1a (candidates 21.7% vs k-fold reference 11.4%) compares two model sets, and
+clears its 10 pp threshold by 0.3 pp. On the same 104 sources the two sets differ by 2.0 pp
+in flip rate and ~20 pp in seed disagreement (exploratory check A above). KF-2 removes the
+model-set term by scoring the candidates with the same 25 fold models that produced the
+reference.
+
+**Procedure.** Retrain the 25 k-fold models with the identical recipe, folds and seeds
+(`scripts/kfold_reference.py`, seeds 1000·f + s, 25 epochs, final epoch). For each fold f, the
+fold's 5-seed ensemble scores (i) its own held-out sources, giving the reference, and (ii) all
+1996 candidates. A candidate's flip flag is computed separately under each of the 5 fold
+ensembles. The candidate rate is the mean over candidates of the per-candidate mean over folds.
+Its 95% CI comes from bootstrapping candidates (10 000 resamples, seed 0). The reference is
+the re-run's held-out tensor, so both sides come from one training run. No model, epoch,
+threshold or cohort is chosen after seeing KF-2 output.
+
+**Criteria** (the same rule as KF-1a, so the threshold does not move):
+- **KF-2a (headline, like-for-like):** PASS if candidate flip rate − reference flip rate
+  ≥ 10.0 pp and the 95% CIs are disjoint.
+  - If PASS, the headline survives the model-set control.
+  - If the gap is > 0 with disjoint CIs but < 10 pp, the note reports a smaller effect and
+    withdraws the claim that it clears the pre-specified threshold.
+  - If the CIs overlap, the instability gap is withdrawn as a result.
+- **KF-2b (seed disagreement, like-for-like):** the gap is reported with the same rule. P1-4's
+  15% reference ceiling is unchanged. The k-fold reference is already known to be 38.2%, so
+  the ceiling fails whatever KF-2b shows. KF-2b only says whether the binary score separates
+  the samples once the model-set term is removed.
+- **KF-2c (reproducibility):** the re-run's held-out flip rate must lie inside the cached
+  KF-1 interval [9.4, 13.6]%. Max |ΔP| and the number of changed flip flags against the
+  cached tensor are reported. If KF-2c fails, the re-run is reported, but KF-2a/b are not
+  used until the difference is explained.
+
+**Exploratory, labelled as such:** like-for-like fraction with |P_tta − 0.5| < 0.4, and the
+candidate-vs-reference AUROC for flip, view spread, MSP and TTA confidence under the same
+models.
