@@ -168,7 +168,7 @@ def main() -> None:
     text("candidate flip rate", "abstract", f"{p1(c['rate'])}\\% of candidates", names["kf2"])
     text("reference flip rate", "abstract", f"{p1(r['rate'])}\\% of held-out", names["kf2"])
     text("gap", "body", f"gap of {a['gap_pp']:.1f} points", names["kf2"])
-    text("pre-specified threshold", "body", f"the {PRESPEC_GAP_PP:.0f} we required",
+    text("pre-specified threshold", "body", f"the {PRESPEC_GAP_PP:.0f} I required",
          "DECISIONS.md (KF-2)")
     true("KF-2a passes as pre-specified",
          a["verdict"] == "PASS" and a["gap_pp"] >= PRESPEC_GAP_PP and a["cis_disjoint"],

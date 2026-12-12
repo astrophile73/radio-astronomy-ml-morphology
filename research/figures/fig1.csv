@@ -1,0 +1,10 @@
+point,symbol,n_sources,flip_rate,ci95_lo,ci95_hi,scored_by
+MiraBest train (in-fold),filled_circle,833,4.29,3.36,5.31,"the four fold ensembles that trained on the source, averaged per source"
+MiraBest held-out,filled_circle,833,11.52,9.48,13.81,the one fold ensemble that did not train on the source
+blind FIRST candidates,filled_circle,1996,26.03,24.81,27.27,"all five fold ensembles, averaged per source"
+MiraBest uncertain,filled_circle,389,22.72,20.00,25.60,"all five fold ensembles, averaged per source (never trained on)"
+MiraBest hybrid,filled_circle,34,40.00,28.82,51.18,"all five fold ensembles, averaged per source (never trained on)"
+candidates: size-restricted (catalogue Maj),open_square,306,27.06,23.73,30.52,"all five fold ensembles, averaged per source"
+candidates: single-component (2.25 arcmin),open_square,627,21.05,19.20,22.97,"all five fold ensembles, averaged per source"
+candidates: size-restricted (pixel extent),open_square,465,27.14,24.47,29.85,"all five fold ensembles, averaged per source"
+reference band (= MiraBest held-out),band,833,11.52,9.48,13.81,as MiraBest held-out
