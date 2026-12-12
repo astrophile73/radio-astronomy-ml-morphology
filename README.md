@@ -65,21 +65,27 @@ its uncertainty and provenance is in [`research/RESULTS.md`](research/RESULTS.md
 
 | | Question | Outcome |
 |---|---|---|
-| **H1** | Are the candidate inputs out of MiraBest's domain? | **Supported.** Only 15.3% [13.8, 16.9] of candidates fall inside MiraBest's p10–p90 angular-size range; identically-measured nonzero-pixel counts give KS = 0.68, p = 6e-46. |
-| **H2** | Is dihedral prediction instability a usable label-free OOD score? | **Supported.** Candidates flip class under a rotation or mirror at 21.7% [19.9, 23.5] against a 5-fold held-out reference of 11.4% [9.4, 13.6] — a factor of 1.9, gap +10.3 pp with disjoint intervals. |
+| **H1** | Are the candidate inputs out of MiraBest's domain? | **Supported.** Measured identically on the pixels, only 23.3% [21.5, 25.2] of candidates fall inside MiraBest's p10–p90 extent (median 18.0″ vs 41.4″); nonzero-pixel counts give KS = 0.68, p = 6e-46. |
+| **H2** | Is dihedral prediction instability a usable label-free OOD score? | **Supported.** Scored by the same 25 cross-validated models (KF-2), candidates flip class under a rotation or mirror at 26.0% [24.8, 27.3] against 11.5% [9.5, 13.8] for held-out MiraBest sources: gap +14.5 pp, disjoint intervals, and every fold ensemble clears 10 pp on its own. |
 | **H3** | Does restricting to MiraBest-like sources restore stability? | **Not supported.** Neither an angular-size restriction (on the catalogue FWHM or an identically-measured pixel extent) nor a single-component restriction recovers; size-restricted subsets are marginally *worse*. |
 | **H4** | Does ensemble ambiguity rank MiraBest's own hybrid/uncertain sources correctly? | **Supported.** p = 2.9e-10 and 7.2e-07 against the confident held-out set. |
 
-Two further results are worth stating plainly because they are negative:
+Three further results, from exploratory comparisons after the pre-specified tests (see
+`research/DECISIONS.md`, 2026-12-12):
 
-- **Seed disagreement is not an OOD score.** On a 104-source reference it appeared to miss its
-  pre-registered ceiling by 0.4 pp and looked like bad luck. Against a properly powered 833-source
-  reference the baseline is 38.2%, not 15.4%, and the candidate gap collapses from +26.4 pp to
-  +3.7 pp with overlapping intervals.
-- **The transfer failure is not removable by the obvious selection cuts.** Single-component
-  candidates still flip at 2.2–2.5 times the reference, and 68.6% [66.5, 70.6] of candidates have
-  another FIRST component within 2.25 arcmin, so a survey pipeline cannot filter its way out. That
-  is the argument for a per-source instability score rather than a selection rule.
+- **The model's own confidence is the better reliability score.** On the 833 labelled held-out
+  sources, the view-averaged confidence |P − 0.5| flags misclassifications with AUROC 0.87
+  [0.84, 0.91]; the binary rotation test gives 0.69. At fixed confidence, candidates flip no more
+  often than held-out sources, so their excess instability restates their lower confidence.
+- **Seed disagreement separates the samples but is not usable as a binary flag.** Like-for-like
+  it is 64.6% on candidates against 31.9% on held-out sources, but it fires on a third of
+  held-out sources (above the pre-registered 15% ceiling) and its baseline moved from 38.2% to
+  31.9% between two identical training runs. An earlier version of this README said it was "not
+  an OOD score"; that rested on comparing two different model sets and is withdrawn.
+- **The transfer failure is not removable by the obvious selection cuts.** Under the KF-2 models,
+  candidates restricted to MiraBest's size range flip at 27.1% and isolated components at 21.1%,
+  against the 11.5% reference; 68.6% [66.5, 70.6] of candidates have another FIRST component within
+  2.25 arcmin.
 
 ### Withdrawn results
 

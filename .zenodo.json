@@ -2,8 +2,8 @@
   "title": "A Label-Free Reliability Test for FR-I/FR-II Classification in Blind Radio Surveys",
   "upload_type": "software",
   "license": "MIT",
-  "doi": "10.5281/zenodo.24914441",
-  "version": "1.0.2",
+  "doi": "10.5281/zenodo.25127755",
+  "version": "1.0.3",
   "language": "eng",
   "creators": [
     {
@@ -11,7 +11,7 @@
       "orcid": "0009-0008-8798-2540"
     }
   ],
-  "description": "<p>Code, pre-registered analysis record and results for a study of how a MiraBest-trained FR-I/FR-II classifier behaves when applied to a blind sample of FIRST catalogue components.</p><p>A five-seed ResNet-18 ensemble was applied to 1996 extended FIRST components. Only 15.3% of the sample falls inside MiraBest's angular-size range. Predicted class changes under a rotation or mirror for 21.7% (19.9–23.5%) of candidates, against 11.4% (9.4–13.6%) for MiraBest sources held out under five-fold cross-validation. Restricting candidates to MiraBest's size range, or to isolated components, does not recover stability. Ensemble seed disagreement fails as a diagnostic once referenced against a properly powered baseline.</p><p>research/DECISIONS.md records the pass/fail criterion fixed before each test ran, including criteria that failed and thresholds that were deliberately not moved. research/RESULTS.md gives every reported number with its uncertainty, sample size, data split and the script that produced it.</p><p>This archive corresponds to the GitHub repo (tag v1.0.2) of https://github.com/astrophile73/radio-astronomy-ml-morphology</p><p>The manuscript is in preparation and is not included in this version. Version 1.0.1 of this record contains earlier manuscript drafts.</p><p>Not included: FIRST cutouts and catalogue (obtainable via r1.extract, STScI), the MiraBest_F dataset and its loader (obtainable from the Manchester MiraBest release, licence not restated here), both documented in the README.</p><p>Licence: code MIT; text, figures and result files CC-BY-4.0.</p>",
+  "description": "<p>Code, pre-registered analysis record and results for a study of how MiraBest-trained FR-I/FR-II classifiers behave when applied to a blind sample of FIRST catalogue components, and of which label-free diagnostics detect the failure.</p><p>ResNet-18 ensembles were applied to 1996 extended FIRST components. Measured identically on the pixels, only 23.3% of candidates fall inside MiraBest's range of angular extent. Scored by the same 25 cross-validated models, predicted class changes under a rotation or mirror for 26.0% (24.8–27.3%) of candidates, against 11.5% (9.5–13.8%) for held-out MiraBest sources. Restricting candidates to MiraBest's size range, or to isolated components, does not recover stability. On labelled sources, the model's view-averaged confidence flags misclassifications better (AUROC 0.87) than the rotation test (0.69).</p><p>Version 1.0.3 adds the KF-2 test (candidates scored by the same cross-validated models as the reference, with criteria committed before it ran), its 25 model weights and cached predictions, and exploratory comparisons between diagnostics. It corrects an earlier claim that seed disagreement fails as a diagnostic, which rested on comparing two different model sets.</p><p>research/DECISIONS.md records the pass/fail criterion fixed before each test ran, including criteria that failed, thresholds that were deliberately not moved, and interpretations later withdrawn. research/RESULTS.md gives every reported number with its uncertainty, sample size, data split and the script that produced it.</p><p>This archive corresponds to the GitHub repo (tag v1.0.3) of https://github.com/astrophile73/radio-astronomy-ml-morphology</p><p>The manuscript is in preparation and is not included in this version. Version 1.0.1 of this record contains earlier manuscript drafts.</p><p>Not included: FIRST cutouts and catalogue (obtainable via r1.extract, STScI), the MiraBest_F dataset and its loader (obtainable from the Manchester MiraBest release, licence not restated here), both documented in the README.</p><p>Licence: code MIT; text, figures and result files CC-BY-4.0.</p>",
   "keywords": [
     "radio astronomy",
     "radio galaxies",
@@ -31,7 +31,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/astrophile73/radio-astronomy-ml-morphology/tree/v1.0.2",
+      "identifier": "https://github.com/astrophile73/radio-astronomy-ml-morphology/tree/v1.0.3",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

@@ -17,11 +17,13 @@ abstract: >-
   Code, pre-registered analysis record and results for a study
   of how a MiraBest-trained FR-I/FR-II classifier behaves when
   applied to a blind sample of FIRST catalogue components.
-  Predicted class changes under a rotation or mirror for 21.7
-  per cent of candidates, against 11.4 per cent for MiraBest
-  sources held out under five-fold cross-validation.
-  Restricting candidates to MiraBest's angular-size range, or
-  to isolated components, does not recover stability.
+  Scored by the same cross-validated models, predicted class
+  changes under a rotation or mirror for 26.0 per cent of
+  candidates, against 11.5 per cent for held-out MiraBest
+  sources. Restricting candidates to MiraBest's size range, or
+  to isolated components, does not recover stability. The
+  model's view-averaged confidence flags misclassifications
+  better than the rotation test.
 keywords:
   - radio astronomy
   - radio galaxies
@@ -33,11 +35,11 @@ keywords:
   - convolutional neural networks
   - reproducibility
 license: MIT
-version: 1.0.2
+version: 1.0.3
 # date-released is the date this version was released, not the date
 # work began. Set it to the day you tag v1.0.0 and publish the Zenodo
 # record. See research/DECISIONS.md for the project timeline.
-date-released: "2026-12-07"
+date-released: "2026-12-12"
 doi: "10.5281/zenodo.24497096"  # concept DOI: always resolves to the latest version
 references:
   - type: article
